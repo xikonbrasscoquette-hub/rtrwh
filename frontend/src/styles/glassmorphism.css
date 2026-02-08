@@ -1,0 +1,25 @@
+.landing-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  padding: 50px;
+  border-radius: 20px;
+  max-width: 520px;
+  text-align: center;
+}
+
+.glass-card button {
+  margin-top: 20px;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 25px;
+  background: #7ddfc3;
+  font-size: 16px;
+  cursor: pointer;
+}
