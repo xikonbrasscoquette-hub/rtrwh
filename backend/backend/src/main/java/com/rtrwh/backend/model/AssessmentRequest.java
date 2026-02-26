@@ -1,11 +1,13 @@
 package com.rtrwh.backend.model;
 
-
 public class AssessmentRequest {
 
     private double roofArea;
-    private double rainfall;
     private double runoffCoefficient;
+
+    // NEW 👇
+    private double latitude;
+    private double longitude;
 
     public double getRoofArea() {
         return roofArea;
@@ -15,19 +17,29 @@ public class AssessmentRequest {
         this.roofArea = roofArea;
     }
 
-    public double getRainfall() {
-        return rainfall;
-    }
-
-    public void setRainfall(double rainfall) {
-        this.rainfall = rainfall;
-    }
-
     public double getRunoffCoefficient() {
         return runoffCoefficient;
     }
 
     public void setRunoffCoefficient(double runoffCoefficient) {
         this.runoffCoefficient = runoffCoefficient;
+    }
+
+    // 👇 ADD THESE
+
+    public double getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(double latitude) {
+        this.latitude = latitude;
+    }
+
+    public double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(double longitude) {
+        this.longitude = longitude;
     }
 }

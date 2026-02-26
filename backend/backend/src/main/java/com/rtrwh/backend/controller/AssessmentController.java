@@ -2,22 +2,32 @@ package com.rtrwh.backend.controller;
 
 import com.rtrwh.backend.model.AssessmentRequest;
 import com.rtrwh.backend.model.AssessmentResponse;
+import com.rtrwh.backend.service.WeatherService;
 import org.springframework.web.bind.annotation.*;
-
-import org.springframework.web.bind.annotation.*;
-
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = "*")
 public class AssessmentController {
+
+    private WeatherService weatherService;
+
+    // constructor
+    public AssessmentController(WeatherService weatherService) {
+        this.weatherService = weatherService;
+    }
 
     @PostMapping("/assessment")
     public AssessmentResponse assess(@RequestBody AssessmentRequest request) {
 
+        double rainfall = weatherService.getRainfall(
+                request.getLatitude(),
+                request.getLongitude()
+        );
+
         double harvestPotential =
                 request.getRoofArea()
-                        * request.getRainfall()
+                        * rainfall
                         * request.getRunoffCoefficient();
 
         String structure =
@@ -25,7 +35,20 @@ public class AssessmentController {
                         ? "Large storage tank"
                         : "Small rooftop harvesting system";
 
-        return new AssessmentResponse(harvestPotential, structure);
+        // realistic tank size (store 30% of yearly water)
+        double tankSize = harvestPotential * 0.3;
+
+        // realistic cost (₹25 per liter storage)
+        double costPerLiter = 25;
+        double cost = tankSize * costPerLiter;
+
+        return new AssessmentResponse(
+                harvestPotential,
+                structure,
+                rainfall,
+                tankSize,
+                cost
+        );
     }
 
     @GetMapping("/health")
