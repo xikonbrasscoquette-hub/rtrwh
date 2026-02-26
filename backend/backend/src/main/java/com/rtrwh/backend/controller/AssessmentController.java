@@ -25,10 +25,15 @@ public class AssessmentController {
                 request.getLongitude()
         );
 
+        // rainfall comes in mm → convert to meters
+        double rainfallMeters = rainfall / 1000.0;
+
+        // harvest in liters (m² × m × runoff × 1000 L/m³)
         double harvestPotential =
                 request.getRoofArea()
-                        * rainfall
-                        * request.getRunoffCoefficient();
+                        * rainfallMeters
+                        * request.getRunoffCoefficient()
+                        * 1000;
 
         String structure =
                 harvestPotential > 5000
